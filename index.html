@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="kk" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardioLab — Қанайналым жүйесіне саяхат</title>
+<meta name="description" content="8-сыныпқа арналған интерактивті цифрлық кітап және бейнесабақ: қан тамырлары, қанайналым шеңберлері, жүрек-қан тамырлары аурулары.">
+<meta name="theme-color" content="#050b1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23050b1d'/%3E%3Cpath d='M20 31C9 23 8 15 12 11c3-3 7-2 8 1 1-3 5-4 8-1 4 4 3 12-8 20z' fill='%23f25364'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19zM12 10v4M12 17v.5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20C4 14 3 8.5 6 5.8c2.2-2 5-1.2 6 1.2 1-2.4 3.800-3.200 6-1.200 3 2.700 2 8.200-6 14.200z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.700 5.600 6.100.800-4.500 4.300 1.100 6.100L12 16.900 6.600 19.800l1.100-6.100L3.200 9.400l6.100-.800z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v.5M8.500 15.500a5 5 0 0 1 7 0M5 12a10 10 0 0 1 14 0M3 3l18 18"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Бөлімдер">
+    <button class="brand" data-go="home" type="button">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#111e3d"/><path d="M20 31C9 23 8 15 12 11c3-3 7-2 8 1 1-3 5-4 8-1 4 4 3 12-8 20z" fill="#f25364"/><path d="M7 21h7l2-5 3 9 2.500-6 1.500 2h10" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="brand-name">CardioLab</span><br><span class="brand-sub">Биология · 8-сынып</span></span>
+    </button>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <div class="lbl"><span>Өтілген бөлімдер</span><span id="sideProg">0 / 11</span></div>
+      <div class="bar"><i id="sideBar"></i></div>
+    </div>
+  </aside>
+  <button class="scrim" id="scrim" type="button" aria-label="Мәзірді жабу"></button>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" id="menuBtn" type="button" aria-label="Мәзірді ашу" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+      <div class="tt">CardioLab<small id="topTitle">Басты бет</small></div>
+    </header>
+
+    <!-- ================= БАСТЫ БЕТ ================= -->
+    <section class="view" id="v-home" data-view="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Интерактивті цифрлық кітап және бейнесабақ</div>
+          <h1>Қанайналым жүйесіне <span>саяхат</span></h1>
+          <p class="lead">Эритроцитпен бірге жүректен өкпеге, одан бүкіл денеге сапар шек: тамырлардың құрылысын зертте, жүрек үлгісін қолмен «ашып» көр және жүрегіңді қалай қорғау керегін біл.</p>
+          <div class="btn-row">
+            <button class="btn primary" data-go="video" type="button"><svg><use href="#i-play"/></svg>Сабақты бастау</button>
+            <button class="btn" data-go="lab" type="button"><svg><use href="#i-flask"/></svg>Виртуалды зертхана</button>
+          </div>
+          <div class="hero-meta">
+            <span class="pill">8-сынып</span><span class="pill">Заттардың тасымалдануы</span><span class="pill">45 минут</span><span class="pill blue">Интернетсіз жұмыс істейді</span>
+          </div>
+        </div>
+        <div class="hero-art"><img src="assets/heart.webp" alt="Адам жүрегінің көлемді бейнесі (жасанды интеллект жасаған иллюстрация)" width="900" height="900"></div>
+      </div>
+
+      <div class="section">
+        <h3>Сабақ соңында сен</h3>
+        <div class="grid g2">
+          <div class="card goal"><span class="n">1</span><p><code>8.1.3.10</code>ашық және тұйық қанайналым жүйесін ажыратып, жануарлардан мысал келтіресің;</p></div>
+          <div class="card goal"><span class="n">2</span><p><code>8.1.3.9</code>артерия, вена және қылтамыр қабырғасының құрылысын олардың қызметімен байланыстырасың;</p></div>
+          <div class="card goal"><span class="n">3</span><p><code>8.1.3.8</code>жүректің құрылысын сипаттап, қанның үлкен және кіші шеңбер бойымен жолын көрсетесің;</p></div>
+          <div class="card goal"><span class="n">4</span><p><code>8.1.3.12</code>жүрек-қан тамырлары ауруларының себептері мен белгілерін және алдын алу жолдарын түсіндіресің.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Саяхат бағыты</h3>
+        <div class="grid g4" id="homeTiles"></div>
+      </div>
+
+      <div class="section">
+        <h3>CardioLab мүмкіндіктері</h3>
+        <div class="grid g3">
+          <div class="card feat"><span class="ico"><svg><use href="#i-video"/></svg></span><div><b>Дауысты бейнесабақ</b><span>Қазақ тіліндегі диктор, анимациялық сызбалар және субтитрлер.</span></div></div>
+          <div class="card feat"><span class="ico"><svg><use href="#i-heart"/></svg></span><div><b>Интерактивті жүрек үлгісі</b><span>Бөлікті бас — атауын, сипаттамасын және қызметін оқы.</span></div></div>
+          <div class="card feat"><span class="ico"><svg><use href="#i-flask"/></svg></span><div><b>Виртуалды зертхана</b><span>Эритроциттің жолын бақыла, газ алмасуды және оттек мөлшерінің өзгеруін көр.</span></div></div>
+          <div class="card feat"><span class="ico"><svg><use href="#i-check"/></svg></span><div><b>Алты түрлі тапсырма</b><span>Ретімен қою, сәйкестендіру, суреттен табу, жағдаяттар және т.б.</span></div></div>
+          <div class="card feat"><span class="ico"><svg><use href="#i-star"/></svg></span><div><b>Автоматты бағалау</b><span>Ұпай, пайыз, қателердің түсіндірмесі және жеке ұсыныстар.</span></div></div>
+          <div class="card feat"><span class="ico"><svg><use href="#i-wifi"/></svg></span><div><b>Интернетсіз жұмыс</b><span>Бір HTML файл: браузерде ашылады, проекторға да, телефонға да бейімделген.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= БЕЙНЕСАБАҚ ================= -->
+    <section class="view" id="v-video" data-view="video">
+      <div class="view-head">
+        <div class="eyebrow">1-қадам · Жаңа тақырып</div>
+        <h2>Бейнесабақ: қанайналым жүйесіне саяхат</h2>
+        <p>Бейнесабақты толық қарап шық. Оң жақтағы тараулар арқылы қажетті бөлікке бірден өтуге болады.</p>
+      </div>
+      <div class="video-wrap">
+        <div>
+          <div class="video-frame"><video id="lessonVideo" controls playsinline preload="metadata" poster="assets/poster.jpg" src="assets/cardiolab-video.mp4"></video></div>
+          <p class="small muted" style="margin-top:12px">Ұзақтығы: <span id="videoDur">—</span>. Субтитрлер бейненің ішіне енгізілген. Диктордың дауысы мен иллюстрациялардың бір бөлігі жасанды интеллект құралдарымен жасалған.</p>
+        </div>
+        <div class="card" style="padding:10px">
+          <h4 style="padding:10px 12px 4px">Тараулар</h4>
+          <div class="chapters" id="chapters"></div>
+        </div>
+      </div>
+      <div class="section">
+        <details class="fold"><summary>Бейнесабақтың мәтіні</summary><div class="transcript" id="transcript"></div></details>
+      </div>
+      <div class="section">
+        <h3>Қарап болған соң ойлан</h3>
+        <div class="grid g3">
+          <div class="card"><h4>1</h4><p>Неліктен өкпе артериясы сызбада көк түспен берілген?</p></div>
+          <div class="card"><h4>2</h4><p>Қан неге қылтамырларда баяу ағуы керек?</p></div>
+          <div class="card"><h4>3</h4><p>Қандай белгілер байқалса, дереу 103 немесе 112 нөміріне қоңырау шалу қажет?</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ТҮРЛЕРІ ================= -->
+    <section class="view" id="v-types" data-view="types">
+      <div class="view-head">
+        <div class="eyebrow">Цифрлық кітап · 1-тарау</div>
+        <h2>Қанайналым жүйесінің түрлері</h2>
+        <p>Көпжасушалы жануарлардың жасушаларына оттек пен қоректік заттарды жеткізетін арнайы тасымалдау жүйесі қажет. Жануарларда оның екі түрі бар: ашық және тұйық.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div id="svgOpen"></div>
+          <h4><span class="dot v"></span>Ашық қанайналым жүйесі</h4>
+          <p>Жүрек гемолимфаны қысқа тамырлар арқылы <b>дене қуысына</b> айдайды. Гемолимфа мүшелерді тікелей шайып, заттармен алмасады да, жүректегі саңылаулар арқылы қайта оралады.</p>
+          <ul class="list-check">
+            <li>қылтамырлар жоқ, тамырлар дене қуысына ашылады;</li>
+            <li>қысым төмен, гемолимфа баяу қозғалады;</li>
+            <li>мысалдар: бунақденелілер, шаянтәрізділер, өрмекшітәрізділер, ұлулардың көпшілігі.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div id="svgClosed"></div>
+          <h4><span class="dot r"></span>Тұйық қанайналым жүйесі</h4>
+          <p>Қан <b>тек тамырлардың ішімен</b> ағады: жүректен артерияларға, қылтамырларға, одан веналар арқылы қайтадан жүрекке. Заттар қылтамыр қабырғасы арқылы алмасады.</p>
+          <ul class="list-check">
+            <li>қан ұлпа сұйықтығымен араласпайды;</li>
+            <li>қысым жоғарырақ, қан жылдам айналады;</li>
+            <li>мысалдар: буылтық құрттар (жауын құрты), басаяқты ұлулар, барлық омыртқалылар, соның ішінде адам.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Салыстырмалы кесте</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Белгісі</th><th class="c-vio">Ашық жүйе</th><th class="c-red">Тұйық жүйе</th></tr></thead>
+          <tbody>
+            <tr><th>Тасымалдайтын сұйықтық</th><td>Гемолимфа — қан мен ұлпа сұйықтығы бөлінбеген</td><td>Қан — ұлпа сұйықтығынан тамыр қабырғасымен бөлінген</td></tr>
+            <tr><th>Қозғалыс жолы</th><td>Жүрек → тамыр → дене қуысы → жүрек</td><td>Жүрек → артерия → қылтамыр → вена → жүрек</td></tr>
+            <tr><th>Қылтамырлар</th><td>Жоқ</td><td>Бар</td></tr>
+            <tr><th>Қысым және жылдамдық</th><td>Төмен; баяу</td><td>Жоғарырақ; жылдам</td></tr>
+            <tr><th>Заттарды жеткізу</th><td>Гемолимфа мүшелерді тікелей шаяды</td><td>Алмасу қылтамыр қабырғасы арқылы жүреді, қанды белгілі бір мүшеге бағыттауға болады</td></tr>
+            <tr><th>Мысалдар</th><td>Буынаяқтылар, ұлулардың көпшілігі</td><td>Буылтық құрттар, басаяқты ұлулар, омыртқалылар</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="section">
+        <h3>Омыртқалылардың жүрегі қалай күрделенді</h3>
+        <p>Барлық омыртқалылардың жүйесі тұйық, бірақ жүрек камераларының және қанайналым шеңберлерінің саны әртүрлі. Топты таңда.</p>
+        <div class="tabs" id="evoTabs" role="tablist"></div>
+        <div class="card evo" style="margin-top:14px">
+          <div id="evoSvg"></div>
+          <div class="evo-info">
+            <div class="btn-row" style="margin-bottom:12px"><span class="pill red" id="evoCh"></span><span class="pill blue" id="evoCi"></span></div>
+            <h4 id="evoT"></h4><p id="evoP"></p>
+            <p class="small muted" style="margin-top:12px"><span class="dot r"></span>оттекке бай қан <span class="dot b" style="margin-left:12px"></span>оттегі аз қан <span class="dot v" style="margin-left:12px"></span>аралас қан · ж — жүрекше, қ — қарынша</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="callout"><span class="ico"><svg><use href="#i-info"/></svg></span><div><h4>Қорытынды</h4><p>Тұйық жүйеде қан тамырдан шықпайды, сондықтан жоғарырақ қысыммен әрі жылдам қозғалады. Ал төрт камералы жүрек артериялық және веналық қанды толық бөліп, ұлпаларды оттекпен жақсы қамтамасыз етеді.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ================= ҚАН ТАМЫРЛАРЫ ================= -->
+    <section class="view" id="v-vessels" data-view="vessels">
+      <div class="view-head">
+        <div class="eyebrow">Цифрлық кітап · 2-тарау</div>
+        <h2>Қан тамырлары: артерия, вена, қылтамыр</h2>
+        <p>Әр тамырдың құрылысы оның атқаратын қызметіне сай келеді. Қабырғаның қалыңдығын, саңылаудың енін және қан қысымын салыстыр.</p>
+      </div>
+      <div class="callout rule">
+        <span class="ico"><svg><use href="#i-info"/></svg></span>
+        <div><h4>Басты ереже: тамыр қанның бағытымен анықталады</h4>
+        <p><b class="red">Артерия</b> — қанды <b>жүректен</b> алып шығатын тамыр. <b class="blue">Вена</b> — қанды <b>жүрекке</b> әкелетін тамыр. Оларды тек қандағы оттек мөлшері бойынша анықтауға болмайды: өкпе артериясымен оттегі аз (веналық) қан, ал өкпе веналарымен оттекке бай (артериялық) қан ағады.</p></div>
+      </div>
+
+      <div class="section">
+        <div class="grid g3">
+          <div class="card vessel-card"><div id="vsA"></div><h4><span class="dot r"></span>Артерия</h4><p class="dir red">жүректен → мүшелерге</p><p>Қабырғасы қалың, үш қабатты; ортаңғы қабатында бұлшықет пен серпімді талшықтар көп. Сондықтан жүректен жоғары қысыммен шыққан қанға төтеп береді және тамыр соғуы (пульс) сезіледі.</p></div>
+          <div class="card vessel-card"><div id="vsV"></div><h4><span class="dot b"></span>Вена</h4><p class="dir blue">мүшелерден → жүрекке</p><p>Қабырғасы да үш қабатты, бірақ жұқа, саңылауы кең. Қысым төмен болғандықтан, көптеген веналардың ішінде қанды кері жібермейтін қалталы қақпақшалар бар.</p></div>
+          <div class="card vessel-card"><div id="vsC"></div><h4><span class="dot v"></span>Қылтамыр</h4><p class="dir" style="color:#d59cd0">артерия мен венаның арасында</p><p>Ең жіңішке тамыр: саңылауы 5–10 мкм, эритроциттер бір-бірлеп өтеді. Қабырғасы бір ғана қабат жасушадан тұрады, сол арқылы газдар мен заттар алмасады.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Құрылысы мен қызметінің байланысы</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Белгісі</th><th class="c-red">Артерия</th><th class="c-blue">Вена</th><th class="c-vio">Қылтамыр</th></tr></thead>
+          <tbody>
+            <tr><th>Қан бағыты</th><td>Жүректен мүшелерге</td><td>Мүшелерден жүрекке</td><td>Ең ұсақ артериялардан ең ұсақ веналарға</td></tr>
+            <tr><th>Қабырғасы</th><td>Қалың, үш қабатты; бұлшықет және серпімді талшықтары көп</td><td>Үш қабатты, бірақ жұқа; бұлшықет қабаты нашар дамыған</td><td>Бір қабат жасуша (эндотелий)</td></tr>
+            <tr><th>Саңылауы</th><td>Салыстырмалы түрде тар, көлденең қимасы дөңгелек</td><td>Кең, пішіні тұрақсыз</td><td>Өте тар: 5–10 мкм</td></tr>
+            <tr><th>Қан қысымы</th><td>Жоғары</td><td>Төмен</td><td>Артериядағыдан төмен, венадағыдан жоғары</td></tr>
+            <tr><th>Қақпақшалары</th><td>Жоқ</td><td>Бар, әсіресе аяқ-қол веналарында</td><td>Жоқ</td></tr>
+            <tr><th>Негізгі қызметі</th><td>Қанды мүшелерге жоғары қысыммен жеткізу</td><td>Қанды жүрекке қайтару; қан қоры (үлкен шеңбер веналарында қанның шамамен 64 %-ы болады)</td><td>Қан мен ұлпа арасындағы газ және зат алмасу</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="section">
+        <h3>Қан қысымы мен жылдамдығы қалай өзгереді</h3>
+        <p>Қан жүректен алыстаған сайын қысым төмендейді. Жылдамдық қылтамырларда ең аз болады, өйткені олардың жалпы саңылауы өте үлкен. Көрсеткішті таңда.</p>
+        <div class="tabs" id="meterTabs"><button class="tab is-active" data-m="p" type="button">Қан қысымы</button><button class="tab" data-m="s" type="button">Ағыс жылдамдығы</button></div>
+        <div class="card" style="margin-top:14px"><div class="meter" id="meter"></div><p class="small muted" style="margin-top:14px">Шартты салыстыру: жолақтардың ұзындығы нақты сандық мәндерді емес, «жоғары — төмен» қатынасын көрсетеді.</p></div>
+      </div>
+
+      <div class="section">
+        <div class="split">
+          <div class="card"><h4>Веналардағы қан жүрекке қалай көтеріледі?</h4><p>Аяқ веналарында қан ауырлық күшіне қарсы, төмен қысыммен қозғалады. Оған екі нәрсе көмектеседі: <b>қаңқа бұлшықеттерінің жиырылуы</b> венаны қысып, қанды жоғары итереді, ал <b>қалталы қақпақшалар</b> оны кері жібермейді. Сондықтан ұзақ қозғалмай отыру немесе тұру веналарға зиян.</p><div id="svgValve" style="margin-top:14px"></div></div>
+          <div>
+            <figure class="card" style="margin:0;padding:0;overflow:hidden"><img src="assets/capillaries.webp" alt="Артериоладан венулаға дейінгі қылтамыр торы (жасанды интеллект жасаған иллюстрация)" width="1280" height="720" loading="lazy" style="width:100%;height:auto"><figcaption class="small muted" style="padding:12px 16px">Қылтамыр торы: артериядан келген қан (қызыл) ұлпаға оттек беріп, венаға (көк) жиналады. Түстер шартты. ЖИ жасаған иллюстрация.</figcaption></figure>
+            <div class="table-wrap" style="margin-top:16px"><table style="min-width:0">
+              <thead><tr><th>Тамыр</th><th>Бағыты</th><th>Қаны</th></tr></thead>
+              <tbody>
+                <tr><th>Қолқа</th><td>жүректен</td><td><span class="pill red">артериялық</span></td></tr>
+                <tr><th>Өкпе артериясы</th><td>жүректен</td><td><span class="pill blue">веналық</span></td></tr>
+                <tr><th>Өкпе веналары</th><td>жүрекке</td><td><span class="pill red">артериялық</span></td></tr>
+                <tr><th>Қуыс веналар</th><td>жүрекке</td><td><span class="pill blue">веналық</span></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ЖҮРЕК ================= -->
+    <section class="view" id="v-heart" data-view="heart">
+      <div class="view-head">
+        <div class="eyebrow">Цифрлық кітап · 3-тарау</div>
+        <h2>Жүректің құрылысы</h2>
+        <p>Адам жүрегі — төрт қуысты бұлшықетті мүше. Үлгідегі нөмірді немесе тізімдегі атауды бас: бөліктің атауы, сипаттамасы және қызметі шығады.</p>
+      </div>
+      <div class="split">
+        <div>
+          <div class="heart-stage" id="heartStage"></div>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="btn sm" id="flowBtn" type="button" aria-pressed="false"><svg><use href="#i-play"/></svg><span>Қан ағысын көрсету</span></button>
+            <span class="small muted"><span class="dot b"></span>веналық қан <span class="dot r" style="margin-left:10px"></span>артериялық қан · түстер шартты</span>
+          </div>
+        </div>
+        <div>
+          <div class="card info-panel" id="heartInfo" aria-live="polite"></div>
+          <div class="part-list" id="partList"></div>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:14px">Сызба жүректі алдынан қарағандағы тілігін көрсетеді, сондықтан жүректің оң жағы суреттің сол жағында орналасқан.</p>
+
+      <div class="section">
+        <h3>Жүрек туралы негізгі мәліметтер</h3>
+        <div class="grid g3">
+          <div class="card"><h4>Орналасуы</h4><p>Кеуде қуысында, екі өкпенің арасында, сәл солға қарай орналасқан. Көлемі шамамен адамның жұдырығындай. Сыртынан жүрекқаппен (перикардпен) қапталған.</p></div>
+          <div class="card"><h4>Қабырғасының қабаттары</h4><p><b>Эндокард</b> — ішкі қабат, қақпақшаларды түзеді. <b>Миокард</b> — ортаңғы бұлшықет қабаты, жүректі жиырады. <b>Эпикард</b> — сыртқы қабат.</p></div>
+          <div class="card"><h4>Екі бөлік — екі сорғы</h4><p>Оң жақ бөлік веналық қанды өкпеге, сол жақ бөлік артериялық қанды бүкіл денеге айдайды. Қарыншааралық перде қанды араластырмайды.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3>Жүрек жұмысының циклі</h3>
+        <p>Жүрек минутына шамамен 75 рет соққанда бір цикл 0,8 секундқа жуық созылады және үш кезеңнен тұрады.</p>
+        <div class="grid g3">
+          <div class="card"><span class="pill blue">шамамен 0,1 с</span><h4 style="margin-top:10px">Жүрекшелердің жиырылуы</h4><p>Жармалы қақпақшалар ашық, қан жүрекшелерден қарыншаларға өтеді.</p></div>
+          <div class="card"><span class="pill red">шамамен 0,3 с</span><h4 style="margin-top:10px">Қарыншалардың жиырылуы</h4><p>Жармалы қақпақшалар жабылып, жартыайшық қақпақшалар ашылады: қан қолқа мен өкпе артериясына шығады.</p></div>
+          <div class="card"><span class="pill ok">шамамен 0,4 с</span><h4 style="margin-top:10px">Жалпы босаңсу</h4><p>Жартыайшық қақпақшалар жабылады, жүрек тынығып, веналардан келген қанға толады.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ЗЕРТХАНА ================= -->
+    <section class="view" id="v-lab" data-view="lab">
+      <div class="view-head">
+        <div class="eyebrow">Зерттеу · Виртуалды зертхана</div>
+        <h2>Эритроциттің саяхаты</h2>
+        <p>Белгіленген эритроцитті бақыла: ол қай тамырмен, қай бағытта қозғалады және оттек мөлшері қай жерде өзгереді? Шеңберді таңдап, үлгіні іске қос.</p>
+      </div>
+      <div class="lab">
+        <div>
+          <div class="lab-stage" id="labStage"></div>
+          <div class="lab-key">
+            <span><span class="dot r"></span>оттекке бай (артериялық) қан</span>
+            <span><span class="dot b"></span>оттегі аз (веналық) қан</span>
+            <span><span class="dot" style="background:#8fe0ff"></span>O<sub>2</sub></span>
+            <span><span class="dot" style="background:#9aa6bd"></span>CO<sub>2</sub></span>
+          </div>
+          <p class="small muted" style="padding:0 12px">Түстер шартты: шын мәнінде веналық қан көк емес, күңгірт қызыл түсті болады.</p>
+        </div>
+        <div class="lab-panel">
+          <div class="card ctrl">
+            <div class="tabs" id="labModes" role="tablist" aria-label="Қанайналым шеңбері">
+              <button class="tab" data-mode="small" type="button">Кіші шеңбер</button>
+              <button class="tab" data-mode="big" type="button">Үлкен шеңбер</button>
+              <button class="tab is-active" data-mode="full" type="button">Толық айналым</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" id="labPlay" type="button"><svg><use href="#i-play"/></svg><span>Іске қосу</span></button>
+              <button class="btn" id="labStep" type="button">Келесі бекет<svg><use href="#i-arrow"/></svg></button>
+              <button class="btn ghost sm" id="labReset" type="button"><svg><use href="#i-refresh"/></svg>Басынан</button>
+            </div>
+            <div>
+              <label for="labHr">Жүрек соғу жиілігі (үлгі)<output id="labHrOut">75 рет/мин</output></label>
+              <input type="range" id="labHr" min="50" max="170" step="5" value="75">
+              <div class="btn-row" style="margin-top:6px"><button class="btn sm ghost" data-hr="70" type="button">Тыныштық</button><button class="btn sm ghost" data-hr="110" type="button">Жүру</button><button class="btn sm ghost" data-hr="160" type="button">Жүгіру</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="station" id="labStation">
+              <div class="where" id="stK"></div><h4 id="stT"></h4><p id="stP"></p>
+            </div>
+            <div class="btn-row" style="margin-top:8px"><span class="pill" id="stB"></span></div>
+            <div class="o2"><div class="lbl"><span>Гемоглобиннің оттекке қанығуы (үлгі)</span><b id="o2Val">75 %</b></div><div class="track"><i id="o2Bar"></i></div></div>
+          </div>
+          <div class="card"><h4>Жол бекеттері</h4><ol class="route" id="labRoute"></ol></div>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:14px">Үлгідегі мәндер шамамен алынған: артериялық қанда гемоглобиннің оттекке қанығуы қалыпты жағдайда 95–99 % болады; веналық қан үшін тыныштық күйге тән шамамен 75 % қабылданды. Бұл — оқу үлгісі, медициналық өлшеу емес.</p>
+
+      <div class="section">
+        <h3>Бақылау сұрақтары</h3>
+        <p>Үлгіні бақылап болған соң жауап бер. Әр дұрыс жауап — 1 ұпай.</p>
+        <div id="labQ"></div>
+      </div>
+
+      <div class="section">
+        <h3>Шағын зерттеу: дене жүктемесі жүрек жұмысына қалай әсер етеді?</h3>
+        <p>Білезіктегі немесе мойындағы тамыр соғуын тауып, 15 секунд ішіндегі соққыны сана. Алдымен тыныш отырып, содан кейін 20 рет отырып-тұрған соң және 2 минут демалғаннан кейін өлше.</p>
+        <div class="card">
+          <div class="btn-row" style="margin-bottom:16px"><button class="btn blue" id="timerBtn" type="button"><svg><use href="#i-play"/></svg><span>15 секундтық таймер</span></button><span class="timer" id="timerVal">15</span><span class="muted small" id="timerMsg">Таймерді қосып, соққыны сана.</span></div>
+          <div class="pulse-tool">
+            <div class="cell-in"><label for="p1">Тыныштықта (15 с ішінде)</label><input id="p1" type="number" inputmode="numeric" min="5" max="60" placeholder="мысалы, 18"><div class="bpm">минутына: <b id="b1">—</b></div></div>
+            <div class="cell-in"><label for="p2">20 рет отырып-тұрғаннан кейін</label><input id="p2" type="number" inputmode="numeric" min="5" max="60" placeholder="—"><div class="bpm">минутына: <b id="b2">—</b></div></div>
+            <div class="cell-in"><label for="p3">2 минут демалғаннан кейін</label><input id="p3" type="number" inputmode="numeric" min="5" max="60" placeholder="—"><div class="bpm">минутына: <b id="b3">—</b></div></div>
+          </div>
+          <div class="fb" id="pulseFb" style="margin-top:16px">Үш мәнді де енгізсең, қорытынды осы жерде шығады.</div>
+          <p class="small muted" style="margin-top:12px">Қауіпсіздік: жаттығуды мұғалімнің рұқсатымен орында. Өзіңді нашар сезінсең немесе денсаулығыңа байланысты дене жүктемесіне болмайтын болса, тек тыныштықтағы тамыр соғуын өлше.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= АУРУЛАР ================= -->
+    <section class="view" id="v-diseases" data-view="diseases">
+      <div class="view-head">
+        <div class="eyebrow">Зерттеу · Денсаулық</div>
+        <h2>Жүрек-қан тамырлары аурулары</h2>
+        <p>ДДҰ мәліметі бойынша жүрек-қан тамырлары аурулары — дүние жүзіндегі өлім-жітімнің басты себебі: 2022 жылы олардан шамамен 19,8 миллион адам қайтыс болды, бұл барлық өлімнің 32 %-ына жуық. Оның 85 %-ы инфаркт пен инсульттің үлесіне тиеді. Бұл аурулардың көпшілігінің алдын алуға болады.</p>
+      </div>
+      <div class="callout sos">
+        <span class="ico"><svg><use href="#i-phone"/></svg></span>
+        <div><h4>Инфаркт немесе инсульт белгілері байқалса — күтпе</h4>
+        <p>Дереу шұғыл көмек шақыр: <span class="sos-num">103</span> (жедел медициналық жәрдем) немесе <span class="sos-num">112</span> (бірыңғай кезекші-диспетчерлік қызмет). Қазақстанда бұл нөмірлерге кез келген телефоннан тегін қоңырау шалуға болады.</p></div>
+      </div>
+
+      <div class="section">
+        <h3>Ауруды таңда</h3>
+        <div class="dis-grid" id="disGrid"></div>
+        <div class="card" style="margin-top:16px" id="disDetail"></div>
+      </div>
+
+      <div class="section">
+        <h3>Сау артерия мен атеросклероз кезіндегі артерия</h3>
+        <p>Жүгірткіні жылжытып, түйіндақтың өсуі тамыр саңылауын қалай тарылтатынын бақыла.</p>
+        <div class="card athero">
+          <div id="athHolder"></div>
+          <div>
+            <label for="athRange" class="small muted" style="display:block;margin-bottom:6px">Түйіндақтың мөлшері</label>
+            <input type="range" id="athRange" min="0" max="80" step="5" value="0">
+            <div class="btn-row" style="margin:14px 0 8px;align-items:baseline"><span class="read" id="athRead">100 %</span><span class="muted small">саңылау ашық (үлгі бойынша)</span></div>
+            <p class="muted" id="athText"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Инсультті тез тану</h3>
+        <div class="fast">
+          <div class="card"><b class="big">Бет</b><p>Күлімсіреуін сұра. Бетінің бір жағы қисайып тұр ма?</p></div>
+          <div class="card"><b class="big">Қол</b><p>Екі қолын көтеруін сұра. Бір қолы түсіп кете ме?</p></div>
+          <div class="card"><b class="big">Сөз</b><p>Қарапайым сөйлемді қайталат. Сөзі түсініксіз бе?</p></div>
+          <div class="card"><b class="big">Уақыт</b><p>Бір белгі болса да, дереу 103 немесе 112. Басталған уақытын есте сақта.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Бағдарламадағы басқа аурулар</h3>
+        <div class="grid g2" id="extraDis"></div>
+      </div>
+
+      <div class="section">
+        <h3>Жүректі қорғаудың бес әдеті</h3>
+        <div class="grid g3">
+          <div class="card"><h4>Күн сайын қозғал</h4><p>ДДҰ 5–17 жастағы балалар мен жасөспірімдерге күніне орта есеппен кемінде 60 минут орташа немесе жоғары қарқынды дене белсенділігін ұсынады.</p></div>
+          <div class="card"><h4>Дұрыс тамақтан</h4><p>Көкөніс пен жемісті көбірек же, тұзды, тәтті сусындарды және майлы тағамды азайт.</p></div>
+          <div class="card"><h4>Темекі мен алкогольден аулақ бол</h4><p>Темекі түтіні тамыр қабырғасын зақымдайды; бөгде адамның түтінін жұту да зиян.</p></div>
+          <div class="card"><h4>Салмағыңды қадағала</h4><p>Артық салмақ жүрекке түсетін жүктемені және қан қысымын арттырады.</p></div>
+          <div class="card"><h4>Қан қысымын біл</h4><p>Гипертензия көбіне белгісіз өтеді. Отбасыңдағы ересектерге қысымды үнемі өлшеп тұруды ескерт.</p></div>
+          <div class="card"><h4>Ескерту</h4><p>Бұл бөлім оқу мақсатында берілген және дәрігердің кеңесін алмастырмайды.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ТАПСЫРМАЛАР ================= -->
+    <section class="view" id="v-tasks" data-view="tasks">
+      <div class="view-head">
+        <div class="eyebrow">Тексеру · Практика</div>
+        <h2>Интерактивті тапсырмалар</h2>
+        <p>Алты түрлі тапсырма. Әр дұрыс жауап — 1 ұпай. Тапсырманы қайта орындауға болады: ең жақсы нәтижең сақталады.</p>
+      </div>
+      <div class="task-nav" id="taskNav"></div>
+      <div class="card task-body" id="taskBody"></div>
+    </section>
+
+    <!-- ================= ТЕСТ ================= -->
+    <section class="view" id="v-quiz" data-view="quiz">
+      <div class="view-head">
+        <div class="eyebrow">Тексеру · Қалыптастырушы бағалау</div>
+        <h2>Қорытынды тест</h2>
+        <p>Тест автоматты түрде тексеріледі: ұпайың, пайызың, әр тақырып бойынша нәтижең және қателеріңнің түсіндірмесі көрсетіледі.</p>
+      </div>
+      <div id="quizRoot"></div>
+    </section>
+
+    <!-- ================= НӘТИЖЕ ================= -->
+    <section class="view" id="v-progress" data-view="progress">
+      <div class="view-head">
+        <div class="eyebrow">Тексеру · Өзін-өзі бағалау</div>
+        <h2>Менің нәтижем</h2>
+        <p>Мұнда өткен бөлімдерің, жинаған ұпайларың және марапаттарың көрсетіледі.</p>
+      </div>
+      <div id="progRoot"></div>
+    </section>
+
+    <!-- ================= МҰҒАЛІМГЕ ================= -->
+    <section class="view" id="v-teacher" data-view="teacher">
+      <div class="view-head">
+        <div class="eyebrow">Әдістемелік бөлім</div>
+        <h2>Мұғалімге арналған нұсқаулық</h2>
+        <p>CardioLab — 8-сыныптың «Заттардың тасымалдануы» бөліміне арналған интерактивті цифрлық кітап пен бейнесабақ. Төменде сабақтың мақсаты, 45 минуттық жоспар, бағалау критерийлері және пайдалану нұсқаулығы берілген.</p>
+      </div>
+
+      <div class="grid g2">
+        <div class="card"><h4>Сабақ туралы мәлімет</h4>
+          <dl class="kv">
+            <dt>Пән, сынып</dt><dd>Биология, 8-сынып</dd>
+            <dt>Бөлім</dt><dd>Заттардың тасымалдануы</dd>
+            <dt>Тақырып</dt><dd>Қан тамырлары жүйесінің түрлері, қанайналым шеңберлері және жүрек-қан тамырлары жүйесінің аурулары</dd>
+            <dt>Уақыты</dt><dd>45 минут</dd>
+            <dt>Сабақ түрі</dt><dd>Жаңа білімді меңгерту, аралас оқыту</dd>
+          </dl>
+        </div>
+        <div class="card"><h4>Сабақтың мақсаты</h4><p>Оқушылардың қанайналым жүйесінің түрлері, қан тамырларының құрылысы мен қызметі, қанайналым шеңберлері және жүрек-қан тамырлары ауруларының алдын алу туралы білімін ЖИ құралдарымен жасалған бейнесабақ пен интерактивті цифрлық кітап арқылы қалыптастыру.</p></div>
+      </div>
+
+      <div class="section">
+        <h3>Оқу мақсаттары</h3>
+        <p>ҚР Оқу-ағарту министрінің 2022 жылғы 16 қыркүйектегі № 399 бұйрығымен бекітілген «Биология» пәнінің үлгілік оқу бағдарламасы бойынша (7–9-сыныптар).</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Коды</th><th>Оқу мақсаты</th><th>CardioLab бөлімі</th></tr></thead>
+          <tbody>
+            <tr><th>8.1.3.8</th><td>Жануарлар жүрегінің құрылысы мен қантамырлар жүйелерінің маңызын сипаттау</td><td>Жүйе түрлері, Жүректің құрылысы</td></tr>
+            <tr><th>8.1.3.9</th><td>Қантамыр қабырғасының құрылысы мен олардың қызметі арасындағы байланысты орнату</td><td>Қан тамырлары</td></tr>
+            <tr><th>8.1.3.10</th><td>Жануарлардың қантамырлар жүйесі түрлерін сипаттау</td><td>Жүйе түрлері</td></tr>
+            <tr><th>8.1.3.11</th><td>Дене жаттығуларының жүрек жұмысына әсерін зерттеу</td><td>Зертхана: тамыр соғуын өлшеу</td></tr>
+            <tr><th>8.1.3.12</th><td>Қантамыр жүйесі ауруларының себептері мен ауру белгілерін сипаттау</td><td>Аурулар</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="section">
+        <h3>Күтілетін нәтижелер</h3>
+        <div class="grid g3">
+          <div class="card"><span class="pill">Барлық оқушылар</span><p style="margin-top:10px">ашық және тұйық жүйені ажыратады; артерия, вена, қылтамырды атайды; үлкен және кіші шеңбердің басталатын және аяқталатын жерін көрсетеді.</p></div>
+          <div class="card"><span class="pill blue">Оқушылардың көпшілігі</span><p style="margin-top:10px">тамыр қабырғасының құрылысын қызметімен байланыстырады; эритроциттің жолын ретімен сипаттайды; аурулардың белгілері мен қауіп факторларын түсіндіреді.</p></div>
+          <div class="card"><span class="pill red">Кейбір оқушылар</span><p style="margin-top:10px">«артерия — артериялық қан» деген қате түсінікті дәлелмен жоққа шығарады; жағдаяттарды талдап, шешім ұсынады; тамыр соғуын өлшеу нәтижесінен қорытынды жасайды.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>45 минуттық сабақ жоспары</h3>
+        <div class="timeline" aria-hidden="true"><i style="flex:5;background:#f5b84a"></i><i style="flex:10;background:#f25364"></i><i style="flex:10;background:#4c9dff"></i><i style="flex:10;background:#b87ad0"></i><i style="flex:7;background:#3ecf8e"></i><i style="flex:3;background:#7f8fb0"></i></div>
+        <div class="plan">
+          <div class="plan-row"><div class="t">5<small>минут</small></div><div><h4>Қызығушылықты ояту</h4><p>Басты бет экранға шығарылады. Сұрақ: «Қан бір тәулікте денені неше рет айналып шығады деп ойлайсыңдар? Ол қай жолмен жүреді?» Оқушылар болжам айтады, сабақ мақсаттарымен танысады.</p><div class="meta"><span class="pill">Басты бет</span><span class="pill">Ауызша болжам</span></div></div></div>
+          <div class="plan-row"><div class="t">10<small>минут</small></div><div><h4>Жаңа тақырып</h4><p>Бейнесабақ бірге қаралады (шамамен 3,5 минут). Содан кейін оқушылар жұппен цифрлық кітаптың үш тарауын шолып, жүректің интерактивті үлгісінен бөліктерді табады. Мұғалім «басты ережеге» ерекше тоқталады.</p><div class="meta"><span class="pill">Бейнесабақ</span><span class="pill">Жүйе түрлері</span><span class="pill">Қан тамырлары</span><span class="pill">Жүректің құрылысы</span></div></div></div>
+          <div class="plan-row"><div class="t">10<small>минут</small></div><div><h4>Виртуалды зертхана</h4><p>Оқушылар эритроциттің кіші және үлкен шеңбердегі жолын бақылап, газ алмасу жүретін жерлерді анықтайды, үш бақылау сұрағына жауап береді. Уақыт жетсе, тамыр соғуын өлшеу зерттеуі орындалады (немесе үй тапсырмасына беріледі).</p><div class="meta"><span class="pill">Виртуалды зертхана</span><span class="pill">Зерттеушілік оқыту</span></div></div></div>
+          <div class="plan-row"><div class="t">10<small>минут</small></div><div><h4>Интерактивті практикалық тапсырмалар</h4><p>Жеке немесе жұппен: ретімен қою, сәйкестендіру, суреттен табу, тамырларды салыстыру. «Аурулар» бөлімінен екі жағдаят сыныппен талқыланады, 103 / 112 ережесі бекітіледі.</p><div class="meta"><span class="pill">Тапсырмалар</span><span class="pill">Аурулар</span></div></div></div>
+          <div class="plan-row"><div class="t">7<small>минут</small></div><div><h4>Қалыптастырушы бағалау</h4><p>Оқушылар жылдам тестті (10 сұрақ) орындайды. Жүйе нәтижені, тақырып бойынша талдауды және қателердің түсіндірмесін көрсетеді. Толық тест (25 сұрақ) үйге беріледі.</p><div class="meta"><span class="pill">Қорытынды тест</span><span class="pill">Автоматты тексеру</span></div></div></div>
+          <div class="plan-row"><div class="t">3<small>минут</small></div><div><h4>Рефлексия</h4><p>«Менің нәтижем» бөлімі ашылады. Оқушылар «Бүгін мен ... білдім», «Маған ... қиын болды», «Жүрегімді қорғау үшін мен ...» сөйлемдерін аяқтайды. Нәтиже есебін файл түрінде жүктеп, мұғалімге жіберуге болады.</p><div class="meta"><span class="pill">Менің нәтижем</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Бағалау критерийлері мен дескрипторлар</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Бағалау критерийі</th><th>Дескриптор. Білім алушы:</th><th>Тексерілетін жері</th></tr></thead>
+          <tbody>
+            <tr><th>Қанайналым жүйесінің түрлерін сипаттайды</th><td>ашық және тұйық жүйенің кемінде екі айырмашылығын атайды; әр түріне мысал келтіреді; жүрек камераларының санын жануарлар тобымен сәйкестендіреді</td><td>Тест (1–5-сұрақтар), «Дұрыс / бұрыс»</td></tr>
+            <tr><th>Тамыр құрылысын қызметімен байланыстырады</th><td>артерия мен венаны қан бағыты бойынша анықтайды; үш тамырдың қабырғасын салыстырады; өкпе артериясы мен өкпе веналарындағы қанды дұрыс атайды</td><td>«Тамырларды салыстыр», тест (6–12-сұрақтар)</td></tr>
+            <tr><th>Жүректің құрылысын сипаттайды</th><td>төрт қуысты, қақпақшаларды және ірі тамырларды суреттен көрсетеді; әр бөліктің қызметін атайды</td><td>«Суреттен тап», тест (13–17-сұрақтар)</td></tr>
+            <tr><th>Қанайналым шеңберлерін түсіндіреді</th><td>кіші және үлкен шеңбердің бекеттерін дұрыс ретпен орналастырады; газ алмасу жүретін жерлерді көрсетеді</td><td>«Ретімен орналастыр», зертхана сұрақтары</td></tr>
+            <tr><th>Аурулардың себептері мен белгілерін сипаттайды</th><td>кемінде үш аурудың белгісі мен қауіп факторын атайды; инфаркт пен инсульт белгілерін таниды; шұғыл көмек нөмірлерін біледі</td><td>Жағдаяттық тапсырмалар, тест (23–25-сұрақтар)</td></tr>
+          </tbody>
+        </table></div>
+        <div class="scale" style="margin-top:16px">
+          <div><b>85–100 %</b>Жоғары деңгей</div><div><b>65–84 %</b>Орта деңгейден жоғары</div><div><b>40–64 %</b>Орта деңгей</div><div><b>0–39 %</b>Бастапқы деңгей</div>
+        </div>
+        <p class="small muted" style="margin-top:10px">Деңгейлер шкаласы — осы өнімнің кері байланысқа арналған шартты шкаласы; ол ресми баға қоюды алмастырмайды.</p>
+      </div>
+
+      <div class="section">
+        <h3>Педагогикалық негіздері</h3>
+        <div class="grid g3">
+          <div class="card"><h4>Мультимедиалық және визуалды оқыту</h4><p>Сөз бен бейне қатар беріледі, артық ақпарат алынып тасталған, күрделі үдеріс шағын бөліктерге бөлінген (Р. Майердің мультимедиалық оқыту қағидаттары).</p></div>
+          <div class="card"><h4>Зерттеушілік және конструктивистік тәсіл</h4><p>Оқушы үлгіні өзі басқарып, бақылау жасап, қорытындыны өзі шығарады; білім дайын күйде берілмейді, әрекет арқылы құрылады.</p></div>
+          <div class="card"><h4>Қалыптастырушы бағалау</h4><p>Әр тапсырмадан кейін бірден кері байланыс, қатенің түсіндірмесі және қай бөлімді қайталау керегі туралы ұсыныс беріледі.</p></div>
+          <div class="card"><h4>Геймификация</h4><p>Ұпайлар, ілгерілеу жолағы және бес марапат оқушының өз бетінше жұмысын ынталандырады.</p></div>
+          <div class="card"><h4>Аралас және «төңкерілген» оқыту</h4><p>Бейнесабақ пен цифрлық кітапты үйде алдын ала қарап, сынып уақытын зертхана мен талқылауға жұмсауға болады.</p></div>
+          <div class="card"><h4>TPACK</h4><p>Өнімде пәндік мазмұн (биология), педагогикалық тәсіл (зерттеу, кері байланыс) және технология (ЖИ, интерактивті үлгі) біріктірілген.</p></div>
+        </div>
+        <p class="small muted" style="margin-top:12px">Ескерту: өнім мектеп оқушыларымен әлі сынақтан өткізілген жоқ, сондықтан оның тиімділігі туралы сандық деректер жоқ; жоғарыдағы нәтижелер — күтілетін нәтижелер.</p>
+      </div>
+
+      <div class="section">
+        <h3>Пайдалану нұсқаулығы</h3>
+        <div class="grid g2">
+          <div class="card"><h4>Сыныпта</h4><ul class="list-check">
+            <li>CardioLab.html файлын браузерде (Chrome, Edge, Safari, Firefox) ашыңыз — интернет қажет емес.</li>
+            <li>Проекторда толық экран режимін (F11) қосыңыз; мәтін мен сызбалар үлкен экранға бейімделген.</li>
+            <li>Бөлімдер сол жақтағы мәзірден немесе беттің соңындағы «Келесі» батырмасымен ауысады.</li>
+            <li>Оқушылар телефоннан немесе планшеттен де жұмыс істей алады.</li>
+          </ul></div>
+          <div class="card"><h4>Нәтижені жинау</h4><ul class="list-check">
+            <li>Оқушы «Менің нәтижем» бөлімінде аты-жөнін жазып, есепті мәтіндік файл түрінде жүктейді.</li>
+            <li>Офлайн файлда ілгерілеу сол браузерде сақталады; интернеттегі нұсқада бет жабылғанша ғана сақталады.</li>
+            <li>«Нәтижені тазарту» батырмасы келесі оқушыға немесе сыныпқа дайындайды.</li>
+            <li>Бейне ашылмаса, бейнесабақтың мәтінін пайдалануға болады.</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Қолданылған ЖИ құралдары</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Құрал</th><th>Не үшін қолданылды</th><th>Соңғы өнімге енуі</th></tr></thead>
+          <tbody>
+            <tr><th>ChatGPT</th><td>Жоба тұжырымдамасы, теориялық мәтіннің және сценарийдің алғашқы нұсқасы, бастапқы HTML/CSS/JS, тапсырмалар мен тест идеялары</td><td>Құрылым мен идеялар сақталды; мәтін мен код толық қайта өңделді</td></tr>
+            <tr><th>ImageGen</th><td>Жүректің көлемді бейнесі, көрнекі тұжырымдама</td><td>Енді: басты беттегі және бейнесабақтағы жүрек бейнесі</td></tr>
+            <tr><th>Sound</th><td>Қазақ тіліндегі алғашқы дикторлық аудио (154 секунд)</td><td>Енген жоқ: бейнесабақ жаңа сценарий бойынша қайта дыбысталды</td></tr>
+            <tr><th>Perplexity Computer</th><td>Соңғы нұсқаның коды, векторлық сызбалар мен үлгілер, бейнесабақты құрастыру, дереккөздерді тексеру</td><td>Енді: сайттың соңғы нұсқасы және MP4 бейнесабақ</td></tr>
+            <tr><th>Мәтінді сөзге айналдыру (Gemini TTS)</th><td>Бейнесабақтағы қазақ тіліндегі диктор дауысы</td><td>Енді: бейнесабақтың дыбыс жолы</td></tr>
+            <tr><th>Бейне генерациялау құралы (Perplexity Computer ішінде)</th><td>Эритроциттер мен қылтамыр торының екі иллюстрациясы</td><td>Енді: «Қан тамырлары» бөлімі және бейнесабақ</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small muted" style="margin-top:10px">ЖИ жасаған мәтіндер ашық дереккөздермен салыстырылып тексерілді. Ғылыми дәлдікке авторлар жауап береді.</p>
+      </div>
+
+      <div class="section">
+        <h3>Әдебиеттер мен дереккөздер</h3>
+        <ol class="refs" id="refs"></ol>
+      </div>
+    </section>
+
+    <footer class="footer">CardioLab · Абай атындағы ҚазҰПУ, «Биологиялық білім беру» · Оқу жобасы. Мазмұн оқу мақсатында берілген және дәрігердің кеңесін алмастырмайды.</footer>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="gfx.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
