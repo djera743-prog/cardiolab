@@ -434,3 +434,8 @@ textarea { width: 100%; border-radius: 12px; border: 1px solid var(--line-2); ba
 .badge > span:last-child { display: block; }
 @media (max-width: 820px) { .meter { grid-template-columns: 104px 1fr; } .meter > div:nth-child(even) { grid-template-columns: 1fr; gap: 3px; } }
 @media (prefers-reduced-motion: reduce) { .playing .circ-heart { animation: none; } }
+.music-btn { font: 600 13px/1 inherit; font-family: inherit; color: var(--text); background: var(--surface-2); border: 2px solid #4c9dff; border-radius: 4px; padding: 9px 12px; cursor: pointer; }
+.music-btn[aria-pressed="true"] { background: #c93a4c; border-color: #ff9aa5; color: #fff; }
+.side-foot .music-btn { width: 100%; margin-top: 12px; }
+.topbar .music-btn { margin-left: auto; flex: none; }
+@media print { .music-btn { display: none; } }
